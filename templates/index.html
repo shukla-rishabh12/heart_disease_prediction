@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>❤️ Heart Disease Predictor</h1>
+
+    <form action="/predict" method="post">
+
+        <!-- Age -->
+        <input type="number" name="age" placeholder="Age (e.g. 38)" required>
+
+        <!-- Sex -->
+        <select name="sex" required>
+            <option value="">Select Gender</option>
+            <option value="1">Male</option>
+            <option value="0">Female</option>
+        </select>
+
+        <!-- Chest Pain -->
+        <select name="chest_pain_type" required>
+            <option value="">Chest Pain Type</option>
+            <option value="0">Typical Angina</option>
+            <option value="1">Atypical Angina</option>
+            <option value="2">Non-anginal Pain</option>
+            <option value="3">Asymptomatic</option>
+        </select>
+
+        <!-- BP -->
+        <input type="number" name="resting_blood_pressure" placeholder="BP (e.g. 120)" required>
+
+        <!-- Cholesterol -->
+        <input type="number" name="cholesterol_level" placeholder="Cholesterol (e.g. 200)" required>
+
+        <!-- FBS -->
+        <select name="fasting_blood_sugar" required>
+            <option value="">Fasting Blood Sugar</option>
+            <option value="0">Normal</option>
+            <option value="1">High</option>
+        </select>
+
+        <!-- ECG -->
+        <select name="ECG" required>
+            <option value="">ECG Result</option>
+            <option value="0">Normal</option>
+            <option value="1">Abnormality</option>
+            <option value="2">Hypertrophy</option>
+        </select>
+
+        <!-- Max HR -->
+        <input type="number" name="maximum_heart_rate" placeholder="Max Heart Rate (e.g. 150)" required>
+
+        <!-- Angina -->
+        <select name="exercise_induced_angina" required>
+            <option value="">Exercise Induced Angina</option>
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+        </select>
+
+        <!-- ST Depression -->
+        <input type="number" step="0.1" name="ST_depression_value" placeholder="ST Depression (e.g. 1.5)" required>
+
+        <button type="submit">Predict 🚀</button>
+    </form>
+
+    {% if prediction_text %}
+        <h2 class="result {{ 'healthy' if prediction_text == 'No Disease' else 'risk' }}">
+    {{ prediction_text }}
+</h2>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

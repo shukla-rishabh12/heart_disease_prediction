@@ -1,0 +1,171 @@
+/* Google Fonts for that premium feel */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --primary-color: #ff4d4d;
+    --secondary-color: #7028e4;
+    --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-gradient);
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* Background Animation */
+body::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    filter: blur(100px);
+    top: 10%;
+    left: 10%;
+    z-index: -1;
+    animation: float 10s infinite alternate;
+}
+
+@keyframes float {
+    from { transform: translate(0, 0); }
+    to { transform: translate(100px, 100px); }
+}
+
+/* Main Container - 3D & Glassmorphism */
+.container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 500px;
+    transform: perspective(1000px) rotateX(5deg);
+    transition: transform 0.5s ease;
+    animation: fadeIn 1s ease-out;
+}
+
+.container:hover {
+    transform: perspective(1000px) rotateX(0deg) translateY(-10px);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 600;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Form Styling */
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* Make inputs span full width on small screens */
+input, select, button {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Forcing placeholders and options to be readable */
+input::placeholder { color: rgba(255, 255, 255, 0.6); }
+select option { background: #302b63; color: #fff; }
+
+input:focus, select:focus {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px rgba(255, 77, 77, 0.3);
+    transform: scale(1.02);
+}
+
+/* Button - 3D Effect */
+button {
+    grid-column: span 2;
+    background: linear-gradient(90deg, #ff4d4d, #f9cb28);
+    color: #000;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 20px rgba(255, 77, 77, 0.4);
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 25px rgba(255, 77, 77, 0.6);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* Result Styling */
+.result {
+    grid-column: span 2;
+    text-align: center;
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.healthy {
+    background: rgba(46, 213, 115, 0.2);
+    color: #2ed573;
+    border: 1px solid #2ed573;
+}
+
+.risk {
+    background: rgba(255, 71, 87, 0.2);
+    color: #ff4757;
+    border: 1px solid #ff4757;
+    box-shadow: 0 0 20px rgba(255, 71, 87, 0.4);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Responsive Tweaks */
+@media (max-width: 480px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+    button, .result {
+        grid-column: span 1;
+    }
+}
